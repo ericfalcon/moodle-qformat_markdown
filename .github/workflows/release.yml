@@ -1,0 +1,56 @@
+name: Release
+
+# Creates the vX.Y.Z tag and GitHub release (with an installable zip whose
+# top folder is "markdown") whenever main carries a $plugin->release in
+# version.php that has no tag yet. Can also be run by hand.
+on:
+  push:
+    branches: [main]
+    paths: [version.php, .github/workflows/release.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read plugin release
+        id: meta
+        run: |
+          release=$(sed -nE "s/^\\\$plugin->release *= *'([^']+)'.*/\1/p" version.php)
+          if [ -z "$release" ]; then
+            echo "Could not read \$plugin->release from version.php" >&2
+            exit 1
+          fi
+          echo "tag=v$release" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$release" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build plugin zip
+        if: steps.meta.outputs.exists == 'false'
+        run: |
+          git archive --format=zip --prefix=markdown/ \
+            -o "qformat_markdown-${{ steps.meta.outputs.tag }}.zip" HEAD
+
+      - name: Create tag and release
+        if: steps.meta.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "$TAG"
+          git push origin "$TAG"
+          gh release create "$TAG" "qformat_markdown-$TAG.zip" \
+            --title "$TAG" --generate-notes --verify-tag
