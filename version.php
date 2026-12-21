@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'qformat_markdown';
-$plugin->version   = 2026122100;        // YYYYMMDDXX.
+$plugin->version   = 2026122101;        // YYYYMMDDXX.
 $plugin->requires  = 2024042200;        // Moodle 4.4 or later.
-$plugin->supported = [404, 501];        // Moodle 4.4 to 5.1.
+$plugin->supported = [404, 503];        // Moodle 4.4 to 5.3.
 $plugin->maturity  = MATURITY_ALPHA;
-$plugin->release   = '2.1.1';
+$plugin->release   = '2.2.0';

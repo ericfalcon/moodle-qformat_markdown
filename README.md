@@ -125,7 +125,7 @@ want to keep distinct.
 
 ## Supported versions
 
-Tested against Moodle 4.4, 4.5, 5.0 and 5.1 (IOMAD 5.1 included) on PHP 8.2/8.3 with PostgreSQL
+Tested against Moodle 4.4, 4.5, 5.0, 5.1, 5.2 and 5.3 (IOMAD 5.1 included) on PHP 8.2/8.3/8.4 with PostgreSQL
 and MariaDB (see the CI matrix).
 
 ## License
