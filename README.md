@@ -1,6 +1,6 @@
 # Markdown question format for Moodle (qformat_markdown)
 
-![Moodle Plugin CI](https://github.com/JoseCornejoLupa/moodle-qformat_markdown/actions/workflows/moodle-ci.yml/badge.svg)
+![Moodle Plugin CI](https://github.com/ericfalcon/moodle-qformat_markdown/actions/workflows/moodle-ci.yml/badge.svg)
 
 <p align="center">
   <img src="assets/opensource_md_200x200.png" width="200" alt="Plugin icon"/>
@@ -9,6 +9,23 @@
 Import quiz questions into the Moodle question bank from a simple,
 human-friendly Markdown checklist syntax. Write your questions in any
 text editor, keep them under version control, and import them in one click.
+
+## About this fork
+
+This is a maintained fork of
+[joseCornejoLupa/moodle-qformat_markdown](https://github.com/joseCornejoLupa/moodle-qformat_markdown),
+originally written by José Cornejo. The original repository has had no
+activity since September 2026, so this fork is maintained by
+[Eric Falcon](https://github.com/ericfalcon).
+
+Changes since the original v2.1.0:
+
+- Support for Moodle 5.1, 5.2 and 5.3 (IOMAD 5.1 included).
+- Releases with an installable zip are published automatically from
+  `version.php` (see [Releases](https://github.com/ericfalcon/moodle-qformat_markdown/releases)).
+
+Please report issues and send pull requests to
+[this fork](https://github.com/ericfalcon/moodle-qformat_markdown/issues).
 
 ## Question syntax
 
@@ -82,10 +99,14 @@ front matter behaves exactly as before.
 
 ## Installation
 
-1. Copy this directory to `question/format/markdown` inside your Moodle root.
+1. Copy this directory to `question/format/markdown` inside your Moodle root
+   (`public/question/format/markdown` from Moodle 5.1 onwards). The folder
+   must be named `markdown`.
 2. Log in as admin and visit *Site administration → Notifications* to install.
 
-Or install from a zip via *Site administration → Plugins → Install plugins*.
+Or download `qformat_markdown-vX.Y.Z.zip` from the
+[latest release](https://github.com/ericfalcon/moodle-qformat_markdown/releases/latest)
+and install it via *Site administration → Plugins → Install plugins*.
 
 ## Usage
 
